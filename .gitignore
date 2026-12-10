@@ -10,3 +10,6 @@ writable/uploads/*
 writable/debugbar/*
 !writable/debugbar/index.html
 vendor/
+
+# Local AI skills (not part of the site)
+.claude/skills/
