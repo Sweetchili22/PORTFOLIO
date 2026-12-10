@@ -98,6 +98,11 @@ nav { display: flex; align-items: center; justify-content: space-between; height
 .admin-link:active { transform: scale(.97); }
 .admin-link svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
 .admin-link:hover svg { transform: translateX(-3px); }
+/* Phones: icon-only so the theme and menu buttons still fit */
+@media (max-width: 600px) {
+  .admin-link { width: 44px; padding: 0; justify-content: center; }
+  .admin-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 .theme-toggle .moon, [data-theme="light"] .theme-toggle .sun { display: none; }
 [data-theme="light"] .theme-toggle .moon { display: block; }
 .menu-btn { display: none; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
@@ -313,6 +318,7 @@ footer { padding: 1.4rem 0; color: var(--muted); font-size: .875rem; border-top:
 footer .container { display: flex; justify-content: space-between; align-items: center; gap: .5rem 1rem; flex-wrap: wrap; }
 footer a { display: inline-flex; align-items: center; min-height: 44px; transition: color .2s; }
 footer a:hover { color: var(--text); }
+footer .foot-links { display: inline-flex; gap: 1.4rem; flex-wrap: wrap; }
 
 /* Back to top + toast */
 .to-top {

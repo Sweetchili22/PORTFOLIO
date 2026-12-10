@@ -52,6 +52,11 @@ $pin  = '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="1
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
         <span>Admin</span>
       </a>
+      <?php else: ?>
+      <a href="<?= site_url('login') ?>" class="admin-link" aria-label="Log in to the admin dashboard">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span>Login</span>
+      </a>
       <?php endif ?>
       <button type="button" class="icon-btn theme-toggle" aria-label="Switch between dark and light theme">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -243,7 +248,14 @@ $pin  = '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="1
   <footer>
     <div class="container">
       <span>&copy; <span id="year"><?= date('Y') ?></span> <?= esc($p['name']) ?></span>
-      <a href="#home">Back to top &uarr;</a>
+      <span class="foot-links">
+        <?php if (session()->get('user_id')): ?>
+          <a href="<?= site_url('admin') ?>">Admin dashboard</a>
+        <?php else: ?>
+          <a href="<?= site_url('login') ?>">Admin login</a>
+        <?php endif ?>
+        <a href="#home">Back to top &uarr;</a>
+      </span>
     </div>
   </footer>
 
