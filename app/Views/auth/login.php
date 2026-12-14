@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= base_url('assets/css/admin.css') ?>">
+  <link rel="stylesheet" href="<?= versioned_asset('assets/css/admin.css') ?>">
   <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';</script>
 </head>
 <body class="auth-page">
@@ -39,6 +39,6 @@
     <p class="back"><a href="<?= base_url('/') ?>">&larr; Back to portfolio</a></p>
   </main>
 
-  <script src="<?= base_url('assets/js/admin.js') ?>"></script>
+  <script src="<?= versioned_asset('assets/js/admin.js') ?>"></script>
 </body>
 </html>

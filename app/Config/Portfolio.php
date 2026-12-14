@@ -62,7 +62,8 @@ class Portfolio extends BaseConfig
             ['role' => 'QA Tester', 'organization' => 'PAIFlow Blockchain Payment System', 'tag' => 'Academic Project',
                 'points' => 'Tested the system and identified issues.'],
             ['role' => 'Project Leader', 'organization' => 'Click Click Information System, CPU', 'tag' => 'Capstone',
-                'points' => "Led the capstone team and coordinated team activities.\nContributed to completing the information-system project."],
+                'points' => "Led the capstone team and coordinated team activities.\nContributed to completing the information-system project.",
+                'link'   => 'https://click-click-system.vercel.app/'],
             ['role' => 'Hackathon Participant', 'organization' => 'PAIFlow Ticketing System', 'tag' => 'Hackathon',
                 'points' => "Built a ticketing concept for safer buyer–seller transactions, with blockchain-based data storage and a resale feature.
 Participated as a Builder in the BLOCKTRAIN x Artisam Labs: Paiflow Mini-Hackathon on Stellar (Iloilo City, October 25, 2026).",
@@ -86,6 +87,9 @@ Participated as a Builder in the BLOCKTRAIN x Artisam Labs: Paiflow Mini-Hackath
         'Hugger Bikeshop' => [
             ['path' => 'assets/experience/hugger-customers.jpg', 'caption' => 'Happy customers with their new bikes from Hugger Bikes'],
             ['path' => 'assets/experience/hugger-logo.jpg', 'caption' => 'Hugger Bikes, Roxas Avenue, Kalibo, Aklan'],
+        ],
+        'Click Click Information System, CPU' => [
+            ['path' => 'assets/experience/capstone-team.jpg', 'caption' => 'Presenting Click Click Café: Information System with the capstone team'],
         ],
         'PAIFlow Ticketing System' => [
             ['path' => 'assets/experience/hackathon-group.jpg', 'caption' => 'Builders at the BLOCKTRAIN x Artisam Labs: Paiflow Mini-Hackathon, Iloilo City'],

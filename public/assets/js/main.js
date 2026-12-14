@@ -65,18 +65,22 @@ const io = new IntersectionObserver(entries => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-// ---------- Highlight the menu link of the section on screen ----------
-const navMap = {};
-links.querySelectorAll('a').forEach(a => navMap[a.getAttribute('href').slice(1)] = a);
-const spy = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    Object.values(navMap).forEach(a => { a.classList.remove('active'); a.removeAttribute('aria-current'); });
-    const a = navMap[e.target.id];
-    if (a) { a.classList.add('active'); a.setAttribute('aria-current', 'true'); }
+// ---------- Experience tabs: show only the cards with the chosen tag ----------
+const expTabs = document.querySelectorAll('.exp-tab');
+expTabs.forEach(tab => tab.addEventListener('click', () => {
+  const filter = tab.dataset.filter;
+  expTabs.forEach(t => t.setAttribute('aria-pressed', String(t === tab)));
+  document.querySelectorAll('.timeline .item').forEach(item => {
+    const show = filter === 'all' || item.dataset.tag === filter;
+    item.hidden = !show;
+    item.classList.remove('enter');
+    if (show) {
+      item.classList.add('visible');
+      if (!reduceMotion) { void item.offsetWidth; item.classList.add('enter'); }
+    }
   });
-}, { rootMargin: '-45% 0px -50% 0px' });
-document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+  onScroll();
+}));
 
 // ---------- Typing effect on the hero code line ----------
 const typed = document.querySelector('[data-type]');

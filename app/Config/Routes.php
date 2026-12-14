@@ -8,6 +8,11 @@ use CodeIgniter\Router\RouteCollection;
 
 // Public portfolio
 $routes->get('/', 'Home::index');
+$routes->get('about', 'Home::about');
+$routes->get('experience', 'Home::experience');
+$routes->get('skills', 'Home::skills');
+$routes->get('education', 'Home::education');
+$routes->get('contact', 'Home::contact');
 
 // Authentication
 $routes->get('login', 'Auth::login', ['as' => 'login']);

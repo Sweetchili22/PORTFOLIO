@@ -43,6 +43,20 @@ if (! function_exists('asset_url')) {
     }
 }
 
+if (! function_exists('versioned_asset')) {
+    /**
+     * URL for a CSS/JS file in public/ with ?v=<last modified time>, so browsers
+     * fetch the new file as soon as it changes instead of using an old cached copy.
+     */
+    function versioned_asset(string $path): string
+    {
+        $path = ltrim($path, '/');
+        $file = FCPATH . $path;
+
+        return base_url($path) . (is_file($file) ? '?v=' . filemtime($file) : '');
+    }
+}
+
 if (! function_exists('delete_upload')) {
     /**
      * Deletes a file previously uploaded through the admin area.

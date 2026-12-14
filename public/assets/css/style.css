@@ -196,6 +196,22 @@ section.alt { background: var(--bg-alt); transition: background-color .35s; }
 .stat .v { font-size: .875rem; color: var(--muted); margin-top: .15rem; }
 
 /* Experience timeline (the line fills in as you scroll, set by main.js) */
+/* Experience tabs: filter cards by their tag */
+.exp-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.8rem; }
+.exp-tab {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1.1rem; border-radius: 999px;
+  font: inherit; font-size: .875rem; font-weight: 600; cursor: pointer;
+  background: transparent; color: var(--muted); border: 1px solid var(--border);
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+}
+.exp-tab .mono { font-size: .75rem; font-weight: 400; opacity: .75; }
+.exp-tab:hover { color: var(--text); border-color: var(--border-strong); }
+.exp-tab:active { transform: scale(.97); }
+.exp-tab:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.exp-tab[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.timeline .item[hidden] { display: none; }
+.timeline .item.enter { animation: exp-in .4s ease both; }
+@keyframes exp-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .timeline { position: relative; display: grid; gap: 1.2rem; }
 .timeline::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 1px; background: var(--border); }
 .timeline::after {
@@ -402,3 +418,28 @@ footer .foot-links { display: inline-flex; gap: 1.4rem; flex-wrap: wrap; }
   header, .btns, .progress, .to-top, .skills-toolbar, .toast { display: none; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Separate pages: one section per page, pager at the bottom ---------- */
+main.page { min-height: calc(100vh - 140px); display: flex; flex-direction: column; padding-bottom: 3rem; }
+main.page > section { padding-bottom: 0; }
+main.page > .tab-pager { margin-top: auto; padding-top: 1.6rem; }
+main.page > section + .tab-pager { margin-top: 4rem; }
+@media (prefers-reduced-motion: no-preference) {
+  main.page > section { animation: page-in .5s ease both; }
+}
+@keyframes page-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.tab-pager {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+  margin-top: 4rem; padding-top: 1.6rem; border-top: 1px solid var(--border);
+}
+.tab-pager a {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 1.2rem; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--text); font-size: .9rem; font-weight: 600;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+}
+.tab-pager a span { color: var(--muted); font-weight: 400; transition: color .2s; }
+.tab-pager a:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+.tab-pager a:hover span { color: var(--bg); }
+.tab-pager a:active { transform: scale(.97); }
+.tab-pager .tab-pager-next { margin-left: auto; }
+@media print { .tab-pager { display: none; } }
