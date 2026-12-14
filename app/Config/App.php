@@ -200,4 +200,18 @@ class App extends BaseConfig
      * @see http://www.w3.org/TR/CSP/
      */
     public bool $CSPEnabled = false;
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        // Opened through an ngrok tunnel (ngrok http ... --host-header=rewrite)?
+        // Then build links on the public ngrok address over https, so pages,
+        // images and styles load for visitors. Only ngrok domains are accepted.
+        $host = strtolower((string) ($_SERVER['HTTP_X_FORWARDED_HOST'] ?? ''));
+
+        if (preg_match('/^[a-z0-9-]+(\.[a-z0-9-]+)*\.ngrok(-free)?\.(app|dev|io)$/', $host) === 1) {
+            $this->baseURL = "https://{$host}/";
+        }
+    }
 }
